@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import DataBarang from "../DataBarang.jsx";
 import {
   LayoutDashboard, CalendarDays, Package, Flower2, Shirt,
   Camera, Users, Wallet, ChartNoAxesCombined, Settings,
@@ -46,7 +47,22 @@ const monthlyData = [
 function App() {
   const [active, setActive] = useState("Dashboard");
   const [menuOpen, setMenuOpen] = useState(false);
+  // Tanggal otomatis mengikuti tanggal perangkat
+  const today = new Date();
 
+  const formattedDate = today
+    .toLocaleDateString("id-ID", {
+      weekday: "long",
+      day: "2-digit",
+      month: "long",
+      year: "numeric",
+    })
+    .toUpperCase();
+
+  const formattedMonth = today.toLocaleDateString("id-ID", {
+    month: "long",
+    year: "numeric",
+  });
   const stats = [
     { title: "Total Pendapatan", value: "Rp4.500.000", note: "+12% dari bulan lalu", icon: Wallet, color: "pink" },
     { title: "Total Pesanan", value: "48", note: "+8 pesanan baru", icon: ShoppingBag, color: "blue" },
@@ -123,11 +139,13 @@ function App() {
         <div className="page-content">
           <section className="welcome-row">
             <div>
-              <span className="date-label">SENIN, 23 NOVEMBER 2026</span>
+              <span className="date-label">{formattedDate}</span>
               <h1>Selamat datang, Admin! <span>💗</span></h1>
               <p>Bisnismu terus berkembang. Yuk, cek aktivitas RentSpace hari ini.</p>
             </div>
-            <button className="date-button"><CalendarDays size={18} /> November 2026</button>
+            <button className="date-button">
+  <CalendarDays size={18} /> {formattedMonth}
+</button>
           </section>
 
           {active === "Dashboard" ? (
@@ -224,14 +242,29 @@ function App() {
                 </article>
               </section>
             </>
-          ) : (
-            <section className="panel placeholder-page">
-              <div className="placeholder-icon"><Package size={35} /></div>
-              <h2>Menu {active}</h2>
-              <p>Halaman {active} akan kita kembangkan berikutnya.</p>
-              <button className="primary-button" onClick={() => setActive("Dashboard")}>Kembali ke Dashboard</button>
-            </section>
-          )}
+  
+) : active === "Data Barang" ? (
+  <DataBarang key={active} kategoriAwal="Semua" />
+) : active === "Dekorasi" ? (
+  <DataBarang key={active} kategoriAwal="Dekorasi" />
+) : active === "Busana" ? (
+  <DataBarang key={active} kategoriAwal="Busana" />
+) : active === "Kamera" ? (
+  <DataBarang key={active} kategoriAwal="Kamera" />
+) : (
+  <section className="panel placeholder-page">
+    <div className="placeholder-icon"><Package size={35} /></div>
+    <h2>Menu {active}</h2>
+    <p>Halaman {active} akan kita kembangkan berikutnya.</p>
+    <button
+      className="primary-button"
+      onClick={() => setActive("Dashboard")}
+    >
+      Kembali ke Dashboard
+    </button>
+  </section>
+)}
+
 
           <footer>© 2026 RentSpace. Rental Management System. Made with 💗</footer>
         </div>

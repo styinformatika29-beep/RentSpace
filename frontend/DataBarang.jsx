@@ -4,7 +4,7 @@ import {
   Search, Plus, Pencil, Trash2, Package,
   Flower2, Shirt, Camera, X, Boxes, CheckCircle
 } from "lucide-react";
-import "./DataBarang.css";
+import "./src/DataBarang.css";
 
 const barangAwal = [
   { id: 1, nama: "Tenda Piknik Korean", kategori: "Dekorasi", harga: 150000, stok: 8, status: "Tersedia" },
@@ -30,9 +30,9 @@ const kategoriIcon = {
   Kamera: Camera,
 };
 
-function DataBarang() {
+function DataBarang({ kategoriAwal = "Semua" }) {
   const [barang, setBarang] = useState(barangAwal);
-  const [kategori, setKategori] = useState("Semua");
+const [kategori, setKategori] = useState(kategoriAwal);
   const [cari, setCari] = useState("");
   const [formBuka, setFormBuka] = useState(false);
   const [editId, setEditId] = useState(null);
