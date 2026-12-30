@@ -6,6 +6,10 @@ import { createObserveModule } from '@nestjs/observe';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { CategoriesModule } from './categories/categories.module';
+import { ProductsModule } from './products/products.module';
+import { AuthModule } from './auth/auth.module';
+import { CartModule } from './cart/cart.module';
+import { AdminModule } from './admin/admin.module';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -29,6 +33,10 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     }),
 
     CategoriesModule,
+    ProductsModule,
+    AuthModule,
+    CartModule,
+    AdminModule,
   ],
   controllers: [AppController],
   providers: [AppService],
